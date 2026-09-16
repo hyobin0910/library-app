@@ -1,10 +1,14 @@
+import os
+from dotenv import load_dotenv
 import psycopg2
+
+load_dotenv()
 
 def get_connection():
     return psycopg2.connect(
-        host="localhost",
-        port=5432,
-        dbname="library",
-        user="admin",
-        password="1234"
+        host=os.getenv("DB_HOST", "localhost"),
+        port=os.getenv("DB_PORT", 5432),
+        dbname=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD")
     )
